@@ -1,0 +1,676 @@
+/* ==========================================
+   AI RESUME ANALYZER - COMPLETE STYLESHEET
+========================================== */
+
+
+/* 1. GENERAL PAGE STYLES */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f4f8;
+    margin: 0;
+    padding: 30px;
+}
+
+h1 {
+    color: #1e3a8a;
+    text-align: center;
+}
+
+p {
+    text-align: center;
+    color: #555555;
+}
+
+h2 {
+    color: #333333;
+}
+
+
+/* 2. INPUTS AND TEXTAREA */
+
+input,
+textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+}
+
+textarea {
+    height: 150px;
+    font-family: Arial, sans-serif;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 15px;
+    font-size: 16px;
+    line-height: 1.5;
+    resize: vertical;
+}
+
+textarea:focus {
+    outline: none;
+    border: 2px solid #2563eb;
+}
+
+
+/* 3. BUTTONS */
+
+button {
+    background-color: #2563eb;
+    color: white;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover:not(:disabled) {
+    background-color: #1d4ed8;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(37, 99, 235, 0.3);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* 4. MAIN CARD */
+
+.card {
+    background-color: white;
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+
+/* 5. RESUME UPLOAD BOX */
+
+.upload-box {
+    background-color: #f0f7ff;
+    border: 2px dashed #2563eb;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.upload-box p {
+    color: #1e3a8a;
+    font-weight: bold;
+}
+
+.upload-box input[type="file"] {
+    width: auto;
+    max-width: 100%;
+}
+
+
+/* 6. RESULTS DASHBOARD */
+
+.results-box {
+    margin-top: 30px;
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    min-height: 80px;
+}
+
+.results-heading {
+    margin: 0 0 20px;
+    color: #1e293b;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.results-content {
+    color: #334155;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.results-box p {
+    text-align: center;
+    color: #64748b;
+}
+
+
+/* 7. EMPTY MESSAGES */
+
+.empty-message {
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+    color: #64748b;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+}
+
+
+/* 8. DASHBOARD SUMMARY CARDS */
+
+.results-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.summary-card {
+    padding: 20px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.summary-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+}
+
+.summary-card h3 {
+    margin: 0 0 8px;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.summary-card .summary-value {
+    margin: 0;
+    color: #0f172a;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+
+/* 9. SKILL TAGS */
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0 22px;
+}
+
+.skill-tag {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.skill-tag.matched {
+    color: #166534;
+    background: #dcfce7;
+    border: 1px solid #bbf7d0;
+}
+
+.skill-tag.missing {
+    color: #991b1b;
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+}
+
+.results-section-title {
+    margin: 22px 0 10px;
+    color: #1e293b;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+
+/* ==========================================
+   10. BASIC RESUME CHECKS
+========================================== */
+
+.ats-analysis {
+    margin-top: 35px;
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+}
+
+
+/* Main heading */
+
+.ats-analysis > .results-section-title {
+    margin: 0 0 12px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 22px;
+    color: #1e293b;
+}
+
+
+/* Description */
+
+.ats-description {
+    margin: 0 0 25px;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.8;
+    text-align: left;
+}
+
+
+/* Subsections */
+
+.ats-subsection {
+    margin-top: 25px;
+}
+
+.ats-subsection h4 {
+    margin: 0 0 15px;
+    color: #334155;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+
+/* Resume section cards */
+
+.ats-check-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.ats-check-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    min-width: 0;
+    padding: 17px;
+
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.ats-check-card:hover {
+    transform: translateY(-2px);
+    border-color: #c7d2fe;
+    box-shadow: 0 5px 14px rgba(79, 70, 229, 0.07);
+}
+
+.ats-check-card > span {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+
+/* Status labels */
+
+.ats-check-card strong {
+    display: inline-block;
+    flex-shrink: 0;
+
+    padding: 6px 10px;
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+
+/* Detected / present */
+
+.ats-found {
+    color: #166534;
+    background: #dcfce7;
+    border: 1px solid #bbf7d0;
+}
+
+
+/* Not detected / missing */
+
+.ats-missing {
+    color: #991b1b;
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+}
+
+
+/* Resume word count */
+
+.ats-word-count {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    margin-top: 25px;
+    padding: 18px 20px;
+
+    background: #eef2ff;
+    border: 1px solid #c7d2fe;
+    border-radius: 10px;
+
+    color: #3730a3;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.ats-word-count strong {
+    color: #312e81;
+}
+
+
+/* Suggestions section */
+
+.ats-suggestions {
+    margin: 0;
+    padding: 18px 20px 18px 40px;
+
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 10px;
+
+    color: #78350f;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.ats-suggestions li {
+    padding-left: 5px;
+    margin: 7px 0;
+}
+
+.ats-suggestions li::marker {
+    color: #d97706;
+}
+
+.ats-no-suggestions {
+    margin: 0;
+    padding: 15px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+    color: #166534;
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: left;
+}
+
+
+/* ==========================================
+   11. ANALYSIS HISTORY SECTION
+========================================== */
+
+#analysisHistory {
+    margin-top: 35px;
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+}
+
+#analysisHistory h2 {
+    margin: 0 0 10px;
+    color: #1e293b;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+#analysisHistory > p {
+    margin-bottom: 22px;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* 12. HISTORY CARDS */
+
+#historyList {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(240px, 1fr)
+    );
+    gap: 18px;
+}
+
+.history-card {
+    position: relative;
+    padding: 20px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease,
+                border-color 0.25s ease;
+}
+
+.history-card:hover {
+    transform: translateY(-4px);
+    border-color: #818cf8;
+    box-shadow: 0 10px 22px rgba(79, 70, 229, 0.10);
+}
+
+.history-card h3 {
+    margin: 0 0 16px;
+    color: #334155;
+    font-size: 17px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.history-card p {
+    margin: 10px 0;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.history-card p strong {
+    color: #334155;
+}
+
+
+/* 13. HISTORY MATCH PERCENTAGE */
+
+.history-card p:nth-of-type(2) {
+    margin: 15px 0;
+    padding: 12px;
+    background: #eef2ff;
+    border-radius: 8px;
+    color: #4338ca;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.history-card p:nth-of-type(2) strong {
+    color: #4338ca;
+}
+
+
+/* 14. CLEAR HISTORY BUTTON */
+
+#clearHistoryBtn {
+    display: block;
+    margin-top: 24px;
+    padding: 12px 20px;
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: background 0.2s ease,
+                color 0.2s ease,
+                transform 0.2s ease;
+}
+
+#clearHistoryBtn:hover:not(:disabled) {
+    background: #dc2626;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+#clearHistoryBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* 15. EMPTY HISTORY MESSAGE */
+
+#historyList .empty-message {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 22px;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+    color: #64748b;
+    text-align: center;
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   16. RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .card {
+        padding: 18px;
+        margin: 15px auto;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    .upload-box {
+        padding: 15px;
+    }
+
+    textarea {
+        font-size: 14px;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    .results-box {
+        padding: 18px;
+    }
+
+    .results-summary {
+        grid-template-columns: 1fr;
+    }
+
+    /* Basic Resume Checks on mobile */
+
+    .ats-analysis {
+        margin-top: 25px;
+        padding: 18px;
+    }
+
+    .ats-analysis > .results-section-title {
+        font-size: 20px;
+    }
+
+    .ats-check-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .ats-check-card {
+        padding: 15px;
+    }
+
+    .ats-check-card > span {
+        font-size: 13px;
+    }
+
+    .ats-check-card strong {
+        font-size: 11px;
+        padding: 6px 8px;
+    }
+
+    .ats-word-count {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    .ats-suggestions {
+        padding: 15px 15px 15px 32px;
+        font-size: 13px;
+    }
+
+    /* History on mobile */
+
+    #analysisHistory {
+        margin-top: 25px;
+        padding: 18px;
+    }
+
+    #analysisHistory h2 {
+        font-size: 21px;
+    }
+
+    #historyList {
+        grid-template-columns: 1fr;
+    }
+
+    .history-card {
+        padding: 16px;
+    }
+
+    #clearHistoryBtn {
+        width: 100%;
+    }
+}

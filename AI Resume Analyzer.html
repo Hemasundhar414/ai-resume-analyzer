@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Resume Analyzer</title>
+<link rel="icon" type="image/png" href="favicon.png">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>AI Resume Analyzer</h1>
+
+    <p>Analyze your resume against a job description.</p>
+
+    <div class="card">
+
+        <h2>Upload Your Resume</h2>
+
+        <div class="upload-box">
+
+            <p>Select your resume (PDF or DOCX)</p>
+
+            <input type="file" id="resume" accept=".pdf,.docx">
+
+            <p id="fileName">No resume selected</p>
+
+        </div>
+
+        <h2>Job Description</h2>
+
+        <textarea
+            id="jobDescription"
+            placeholder="Paste the job description here"
+        ></textarea>
+        <p id="charCount">0 characters</p>
+        <p id="wordCount">0 words</p>
+
+        <br><br>
+
+        <button id="analyzeBtn">Analyze Resume</button>
+        <button id="clearBtn">Clear</button>
+
+        <h2>Analysis Results</h2>
+
+       <div class="results-box">
+
+    <h2 class="results-heading">Resume Analysis Results</h2>
+
+    <div id="resultMessage" class="results-content">
+        <p class="empty-message">
+            Your resume analysis will appear here.
+        </p>
+    </div>
+
+</div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
