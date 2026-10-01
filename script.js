@@ -1296,7 +1296,7 @@
 
          // Send request to FastAPI backend
          const response = await fetch(
-             "http://127.0.0.1:8000/analyze",
+             "https://ai-resume-analyzer-api-witr.onrender.com",
              {
                  method: "POST",
                  body: formData
